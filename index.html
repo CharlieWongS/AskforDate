@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一個小邀請 ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        
+        <!-- ==================== PAGE 1: 核心邀請 ==================== -->
+        <section id="page1" class="page active">
+            <div class="content-wrapper">
+                <div class="icon">👋</div>
+                <h1></h1>
+                <p>想問下你... 嚟緊有冇興趣一齊出街玩呀？</p>
+                
+                <!-- 按鈕並排結構 -->
+                <div class="button-group">
+                    <button id="btn-yes" class="btn btn-primary">好呀！✨</button>
+                    <!-- 這個按鈕視覺比例和 Yes 一模一樣，引誘她去點擊 -->
+                    <button id="btn-no" class="btn btn-secondary">不了 🙅‍♀️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: 時間選擇 ==================== -->
+        <section id="page2" class="page hidden">
+            <div class="content-wrapper">
+                <div class="icon">🗓️</div>
+                <h1>太好啦！你想幾時去？</h1>
+                <p>揀一個你最舒服嘅時間：</p>
+                
+                <div class="options-group">
+                    <button class="btn btn-outline time-option" data-time="evening">今個星期 閒日夜晚 🌙</button>
+                    <button class="btn btn-outline time-option" data-time="weekend">今個星期六 全日放鬆 ☀️</button>
+                    <button class="btn btn-outline time-option" data-time="specific_date">中秋限定！</button>
+
+                </div>
+            </div>
+        </section>
+
+<!-- ==================== PAGE 3: 活動確認 ==================== -->
+<section id="page3" class="page hidden">
+    <div class="content-wrapper">
+        <div class="icon">📬</div>
+        <h1>行程</h1>
+        <p>揀一個你最想去嘅活動：</p>
+        
+        <!-- 改為清單容器，讓所有選項完整呈現並可點擊選擇 -->
+        <div id="activity-list" class="activity-list-container"></div>
+
+        <div class="form-group">
+            <label for="food-preference">有冇咩特別唔食 / 緊要嘅要求？</label>
+            <input type="text" id="food-preference" placeholder="例如：唔食辣、想食日本嘢、俾啲選擇我揀...">
+        </div>
+        
+        <button id="btn-confirm" class="btn btn-primary">出發✨</button>
+    </div>
+</section>
+        <!-- ==================== PAGE 4: 結算畫面 (全新) ==================== -->
+        <section id="page4" class="page hidden">
+            <div class="content-wrapper">
+                <div class="icon">💌</div>
+                <h1>已經紀錄好啦！</h1>
+                <p>約定你！以下係我哋嘅約會資料：</p>
+                
+                <div class="summary-card" id="summary-details">
+                    <!-- 由 app.js 動態渲染結算資料 -->
+                </div>
+
+                <p class="closing-text">細節等我安排好再同你交待，到時見！✨</p>
+            </div>
+        </section>
+
+    </div>
+    <!-- 引入邏輯檔案 -->
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+
+
+</html>

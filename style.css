@@ -1,0 +1,265 @@
+/* 基本設定與字體 (色調升級為 Level 5 暖色系) */
+:root {
+    --bg-color: #FFF3EB; /* 更溫暖的蜜桃白背景 */
+    --text-main: #5C4033; /* 咖啡深棕色字體，配合暖色調 */
+    --text-light: #8B7355; 
+    --primary-orange: #F27D52; /* 更明亮、溫暖的日落橘 */
+    --primary-hover: #D9653B;
+    --border-color: #F2DBC9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+}
+
+.page {
+    width: 100%;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.page.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page.hidden {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.content-wrapper {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(92, 64, 51, 0.08); /* 配合暖色調的陰影 */
+    text-align: center;
+}
+
+.icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--primary-orange);
+    line-height: 1.4;
+}
+
+p {
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+/* ==================== 按鈕並排設計 (重點更新) ==================== */
+.button-group {
+    display: flex;
+    flex-direction: row; /* 強制橫向並排 */
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    position: relative;
+}
+
+.options-group {
+    display: flex;
+    flex-direction: column; /* Page 2 的選項維持直排 */
+    gap: 15px;
+}
+
+.btn {
+    flex: 1; /* 讓 Yes 和 No 按鈕自動均分 50/50 寬度 */
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 14px 0; /* 移除左右 padding，讓 flex 自動延展 */
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-orange);
+    color: white;
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(242, 125, 82, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* 讓拒絕按鈕變成一個實體的邊框按鈕，與 Yes 按鈕重量感一致 */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-orange);
+    border: 2px solid var(--primary-orange);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-color);
+}
+
+/* Page 2 的時間選項按鈕 */
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--border-color);
+    color: var(--text-main);
+    padding: 14px 20px;
+}
+
+.btn-outline:hover {
+    border-color: var(--primary-orange);
+    color: var(--primary-orange);
+}
+
+#btn-no {
+    position: relative;
+    z-index: 10;
+}
+
+.activity-card {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px 20px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.tag {
+    display: inline-block;
+    background-color: var(--primary-orange);
+    color: white;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.activity-card h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.activity-card p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-orange);
+}
+
+/* Page 4 結算畫面專用樣式 */
+.summary-card {
+    background-color: var(--bg-color);
+    border: 1.5px dashed var(--primary-orange);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.summary-item {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.summary-item:last-child {
+    margin-bottom: 0;
+}
+
+.closing-text {
+    font-size: 14px;
+    color: var(--primary-orange);
+    font-weight: 500;
+}
+
+.activity-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+    text-align: left;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.activity-option-card {
+    background-color: var(--bg-color);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.activity-option-card:hover {
+    border-color: var(--primary-orange);
+}
+
+.activity-option-card.selected {
+    border-color: var(--primary-orange);
+    background-color: #FFF0EB;
+    box-shadow: 0 4px 12px rgba(242, 125, 82, 0.15);
+}
