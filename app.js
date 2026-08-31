@@ -17,8 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
     
     function escapeButton() {
         // 設定最少位移距離為 180px，最大位移為 350px，確保絕對按不到
-        const minDistance = 180;
-        const maxDistance = 350;
+        const minDistance = 100;
+        const maxDistance = 200;
 
         let x = (Math.random() - 0.5) * maxDistance * 2;
         let y = (Math.random() - 0.5) * maxDistance * 2;
